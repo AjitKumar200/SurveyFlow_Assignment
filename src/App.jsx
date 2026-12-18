@@ -1,22 +1,22 @@
 
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Features from "./components/Features";
 import Footer from "./components/Footer";
-import "./App.css";
+import Builder from "./pages/Builder";
 
-function App() {
+function LandingPage() {
   return (
     <>
       <Navbar />
-
       <main>
         <Hero />
         <Features />
 
         <section className="how-section" id="how-it-works">
           <p className="section-label">HOW IT WORKS</p>
-
           <h2>
             From idea to insights.
             <br />
@@ -29,13 +29,11 @@ function App() {
               <h3>Create your survey</h3>
               <p>Build your survey with questions that matter to your audience.</p>
             </article>
-
             <article>
               <span>02</span>
               <h3>Customize your design</h3>
               <p>Personalize colors, layouts and typography to match your brand.</p>
             </article>
-
             <article>
               <span>03</span>
               <h3>Collect feedback</h3>
@@ -51,15 +49,24 @@ function App() {
             <br />
             question count.
           </h2>
-
-          <a href="mailto:hello@surveyflow.com" className="primary-button">
-            Get Started ↗
+          <a href="/builder" className="primary-button">
+            Start Building ↗
           </a>
         </section>
       </main>
-
       <Footer />
     </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/builder" element={<Builder />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
