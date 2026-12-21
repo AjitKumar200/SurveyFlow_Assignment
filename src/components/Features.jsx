@@ -40,7 +40,7 @@ useEffect(() => {
   const ctx = gsap.context(() => {
     gsap.from(".feature-card", {
       y: 40,
-      opacity: 0,
+      opacity: 1,
       duration: 0.8,
       stagger: 0.15,
       ease: "power3.out",
